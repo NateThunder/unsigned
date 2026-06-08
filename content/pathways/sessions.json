@@ -1,0 +1,18 @@
+{
+  "slug": "sessions",
+  "name": "UP: Sessions",
+  "stage": "01 — Entry",
+  "status": "open",
+  "eyebrow": "Start where you are",
+  "summary": "Open live sessions for artists aged 16+ to perform, build confidence and gain real experience in front of an audience.",
+  "description": "UP: Sessions is the open door into Unsigned Pathway. It is a welcoming, no-cost live environment where solo artists and groups from every genre can test material, meet other creatives and take a real first step without needing industry connections.",
+  "outcomes": [
+    "Perform in a supportive live setting",
+    "Build confidence and stagecraft",
+    "Meet artists, mentors and collaborators",
+    "Be considered for selected progression opportunities"
+  ],
+  "ctaLabel": "Apply for UP: Sessions",
+  "ctaHref": "/apply?pathway=sessions",
+  "visual": "performance"
+}

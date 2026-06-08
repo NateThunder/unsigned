@@ -1,0 +1,18 @@
+{
+  "slug": "hub",
+  "name": "UP: Hub",
+  "stage": "02 — Development",
+  "status": "open",
+  "eyebrow": "Shape the next version",
+  "summary": "Structured development for selected artists ready to refine their sound, confidence, identity and direction.",
+  "description": "UP: Hub turns momentum into a plan. Artists progressing from live sessions receive focused development around their music, performance, creative identity and professional readiness, with support grounded in real artist experience.",
+  "outcomes": [
+    "Clarify your sound and creative direction",
+    "Develop stronger live and recorded material",
+    "Build a practical artist identity",
+    "Prepare for wider platforms and opportunities"
+  ],
+  "ctaLabel": "Start with an Application",
+  "ctaHref": "/apply?pathway=hub",
+  "visual": "studio"
+}

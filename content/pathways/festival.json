@@ -1,0 +1,18 @@
+{
+  "slug": "festival",
+  "name": "UP: Festival",
+  "stage": "03 — Platform",
+  "status": "coming-soon",
+  "eyebrow": "Reach a wider room",
+  "summary": "Selected showcases connecting developing artists with bigger audiences, industry exposure and new opportunities.",
+  "description": "UP: Festival is the platform stage of the pathway. It creates credible, well-produced moments for artists who are ready to be seen and heard by wider audiences, partners and music-sector professionals.",
+  "outcomes": [
+    "Perform on a professionally produced platform",
+    "Reach audiences beyond your existing network",
+    "Build useful live-performance evidence",
+    "Connect with future partners and opportunities"
+  ],
+  "ctaLabel": "Register Your Interest",
+  "ctaHref": "/apply?pathway=festival",
+  "visual": "crowd"
+}

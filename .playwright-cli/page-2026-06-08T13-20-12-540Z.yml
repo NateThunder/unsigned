@@ -1,0 +1,202 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Unsigned Pathway home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img "Unsigned Pathway" [ref=e5]
+    - navigation "Primary navigation" [ref=e6]:
+      - link "Home" [ref=e7] [cursor=pointer]:
+        - /url: /
+      - link "About" [ref=e8] [cursor=pointer]:
+        - /url: /about
+      - group [ref=e9]:
+        - generic "Artists" [ref=e10] [cursor=pointer]
+      - link "ACCESS Programme" [ref=e11] [cursor=pointer]:
+        - /url: /access-programme
+      - link "Partnership" [ref=e12] [cursor=pointer]:
+        - /url: /partnership
+      - group [ref=e13]:
+        - generic "More" [ref=e14] [cursor=pointer]
+      - link "Apply as an Artist" [ref=e15] [cursor=pointer]:
+        - /url: /apply
+  - main [ref=e16]:
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - generic [ref=e19]: Artist-led. Community-focused. Future-driven.
+        - heading "Creating Pathways. Changing Outcomes." [level=1] [ref=e20]:
+          - text: Creating
+          - text: Pathways.
+          - emphasis [ref=e21]: Changing Outcomes.
+        - paragraph [ref=e22]: Real opportunities for artists and young people across Scotland and the UK through music, creativity and community.
+        - generic [ref=e23]:
+          - link "Apply as an Artist" [ref=e24] [cursor=pointer]:
+            - /url: /apply
+            - generic [ref=e25]: Apply as an Artist
+            - img [ref=e26]
+          - link "Partner with us" [ref=e28] [cursor=pointer]:
+            - /url: /partnership
+            - generic [ref=e29]: Partner with us
+            - img [ref=e30]
+      - img "Five emerging artists in a gritty blue and black painted collage" [ref=e33]
+    - generic [ref=e34]:
+      - generic [ref=e35]:
+        - generic [ref=e36]: Our pathways
+        - heading "Four pathways. One ecosystem." [level=2] [ref=e37]:
+          - text: Four pathways.
+          - emphasis [ref=e38]: One ecosystem.
+        - paragraph [ref=e39]: Enter where you are. Progress when you are ready. Every stage is artist-led and free to access.
+      - generic [ref=e40]:
+        - article [ref=e42]:
+          - generic [ref=e43]: "01"
+          - generic [ref=e44]: open
+          - 'heading "UP: Sessions" [level=3] [ref=e45]'
+          - generic [ref=e46]: 01 — Entry
+          - paragraph [ref=e47]: Open live sessions for artists aged 16+ to perform, build confidence and gain real experience in front of an audience.
+          - link "Explore pathway" [ref=e48] [cursor=pointer]:
+            - /url: /artists/sessions
+            - text: Explore pathway
+            - img [ref=e49]
+        - article [ref=e52]:
+          - generic [ref=e53]: "02"
+          - generic [ref=e54]: open
+          - 'heading "UP: Hub" [level=3] [ref=e55]'
+          - generic [ref=e56]: 02 — Development
+          - paragraph [ref=e57]: Structured development for selected artists ready to refine their sound, confidence, identity and direction.
+          - link "Explore pathway" [ref=e58] [cursor=pointer]:
+            - /url: /artists/hub
+            - text: Explore pathway
+            - img [ref=e59]
+        - article [ref=e62]:
+          - generic [ref=e63]: "03"
+          - generic [ref=e64]: Coming soon
+          - 'heading "UP: Festival" [level=3] [ref=e65]'
+          - generic [ref=e66]: 03 — Platform
+          - paragraph [ref=e67]: Selected showcases connecting developing artists with bigger audiences, industry exposure and new opportunities.
+          - link "Explore pathway" [ref=e68] [cursor=pointer]:
+            - /url: /artists/festival
+            - text: Explore pathway
+            - img [ref=e69]
+        - article [ref=e72]:
+          - generic [ref=e73]: "04"
+          - generic [ref=e74]: Coming soon
+          - 'heading "UP: Mentoring" [level=3] [ref=e75]'
+          - generic [ref=e76]: 04 — Leadership
+          - paragraph [ref=e77]: Artist-led mentoring that helps experienced participants support others while strengthening their own leadership.
+          - link "Explore pathway" [ref=e78] [cursor=pointer]:
+            - /url: /artists/mentoring
+            - text: Explore pathway
+            - img [ref=e79]
+    - generic [ref=e81]:
+      - img "A live showcase crowd under cobalt stage lights" [ref=e83]:
+        - generic [ref=e95]:
+          - generic [ref=e96]: Our pathways.
+          - strong [ref=e97]: Their future.
+      - generic [ref=e98]:
+        - generic [ref=e99]: Why it matters
+        - heading "The benefits of Unsigned Pathway." [level=2] [ref=e100]
+        - paragraph [ref=e101]: Talent is everywhere. Access, confidence and credible opportunity are not. We build the conditions artists need to move forward.
+        - generic [ref=e102]:
+          - article [ref=e103]:
+            - generic [ref=e104]: "01"
+            - generic [ref=e105]:
+              - heading "Real opportunities" [level=3] [ref=e106]
+              - paragraph [ref=e107]: Live stages, wider audiences and practical routes into the next part of your career.
+          - article [ref=e108]:
+            - generic [ref=e109]: "02"
+            - generic [ref=e110]:
+              - heading "Creative development" [level=3] [ref=e111]
+              - paragraph [ref=e112]: Honest guidance around your sound, confidence, performance and artist identity.
+          - article [ref=e113]:
+            - generic [ref=e114]: "03"
+            - generic [ref=e115]:
+              - heading "Community and support" [level=3] [ref=e116]
+              - paragraph [ref=e117]: A network of artists, mentors and partners who understand the journey.
+          - article [ref=e118]:
+            - generic [ref=e119]: "04"
+            - generic [ref=e120]:
+              - heading "Access and inclusion" [level=3] [ref=e121]
+              - paragraph [ref=e122]: Free pathways designed to reduce gatekeeping rather than repeat it.
+    - generic [ref=e123]:
+      - generic [ref=e124]:
+        - generic [ref=e125]: Young people
+        - heading "ACCESS creates the room before asking young people to perform." [level=2] [ref=e126]
+        - paragraph [ref=e127]: A structured workshop series for ages 11–18, delivered with schools and organisations and ending in a meaningful showcase.
+        - link "Explore ACCESS" [ref=e128] [cursor=pointer]:
+          - /url: /access-programme
+          - generic [ref=e129]: Explore ACCESS
+          - img [ref=e130]
+      - img "Young people collaborating in an artist-led creative workshop" [ref=e133]:
+        - generic [ref=e145]:
+          - generic [ref=e146]: Our pathways.
+          - strong [ref=e147]: Their future.
+    - generic [ref=e148]:
+      - generic [ref=e149]: ✦
+      - generic [ref=e150]:
+        - text: Ready to take the next step?
+        - heading "Ready to make your next move?" [level=2] [ref=e151]
+        - paragraph [ref=e152]: Apply as an artist or help us create the next opportunity.
+      - generic [ref=e153]:
+        - link "Apply as an Artist" [ref=e154] [cursor=pointer]:
+          - /url: /apply
+          - generic [ref=e155]: Apply as an Artist
+          - img [ref=e156]
+        - link "Partner with us" [ref=e158] [cursor=pointer]:
+          - /url: /partnership
+          - generic [ref=e159]: Partner with us
+          - img [ref=e160]
+  - contentinfo [ref=e162]:
+    - generic [ref=e163]:
+      - generic [ref=e164]:
+        - generic [ref=e165]: Stay connected
+        - heading "Hear about sessions, opportunities and events." [level=2] [ref=e166]
+      - generic [ref=e167]:
+        - paragraph [ref=e168]:
+          - generic [ref=e169]:
+            - text: "Do not fill this out:"
+            - textbox "Do not fill this out:" [ref=e170]
+        - generic [ref=e171]:
+          - generic [ref=e172]: Email address *
+          - textbox "Email address *" [ref=e173]:
+            - /placeholder: Email address
+        - generic [ref=e174]:
+          - checkbox "I want email updates and understand I can unsubscribe at any time." [ref=e175]
+          - generic [ref=e176]: I want email updates and understand I can unsubscribe at any time.
+        - button "Sign up" [ref=e177] [cursor=pointer]
+    - generic [ref=e178]:
+      - generic [ref=e179]:
+        - img "Unsigned Pathway" [ref=e180]
+        - paragraph [ref=e181]: Built to create real opportunities for artists and young people across Scotland and the UK.
+      - generic [ref=e182]:
+        - strong [ref=e183]: Explore
+        - link "Artist pathways" [ref=e184] [cursor=pointer]:
+          - /url: /artists
+        - link "ACCESS Programme" [ref=e185] [cursor=pointer]:
+          - /url: /access-programme
+        - link "Partnership" [ref=e186] [cursor=pointer]:
+          - /url: /partnership
+        - link "Apply" [ref=e187] [cursor=pointer]:
+          - /url: /apply
+      - generic [ref=e188]:
+        - strong [ref=e189]: Connect
+        - link "hello@unsignedpathway.com" [ref=e190] [cursor=pointer]:
+          - /url: mailto:hello@unsignedpathway.com
+        - link "Instagram" [ref=e191] [cursor=pointer]:
+          - /url: https://www.instagram.com/unsignedpathway
+        - link "TikTok" [ref=e192] [cursor=pointer]:
+          - /url: https://www.tiktok.com/@unsignedpathway
+        - link "Contact form" [ref=e193] [cursor=pointer]:
+          - /url: /contact
+      - generic [ref=e194]:
+        - strong [ref=e195]: Information
+        - link "FAQ" [ref=e196] [cursor=pointer]:
+          - /url: /faq
+        - link "Privacy" [ref=e197] [cursor=pointer]:
+          - /url: /privacy
+        - link "Accessibility" [ref=e198] [cursor=pointer]:
+          - /url: /accessibility
+    - generic [ref=e199]:
+      - generic [ref=e200]: © 2026 Unsigned Pathway. All rights reserved.
+      - generic [ref=e201]: Artist-led. No gatekeeping.
+  - button "Open Next.js Dev Tools" [ref=e207] [cursor=pointer]:
+    - img [ref=e208]
