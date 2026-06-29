@@ -40,6 +40,7 @@ pnpm typecheck
 pnpm test
 pnpm exec playwright install chromium
 pnpm test:e2e
+pnpm build
 pnpm cms:build
 ```
 
@@ -49,10 +50,12 @@ Netlify form serialization, and key WCAG checks.
 ## Netlify deployment
 
 1. Import the GitHub repository into Netlify.
-2. Keep the build command from `netlify.toml`: `corepack pnpm cms:build`.
+2. Keep the build command from `netlify.toml`: `corepack pnpm build`.
 3. Keep the publish directory as `.next`; Netlify's Next.js adapter handles the
    runtime automatically.
-4. Add the Tina environment variables in Netlify.
+4. For a public-only deploy, Tina environment variables are not required. To
+   enable Tina's admin build, add the Tina environment variables in Netlify and
+   switch the build command to `corepack pnpm cms:build`.
 5. Deploy once and confirm that all five forms appear under **Forms**:
    `artist-application`, `access-enquiry`, `partnership-enquiry`, `contact`,
    and `newsletter`.
