@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Callout } from "@/components/Callout";
 import { Reveal } from "@/components/Reveal";
 import styles from "@/components/site.module.css";
 
@@ -49,14 +48,6 @@ export default function FaqPage() {
           </Reveal>
         ))}
       </section>
-      <Callout
-        title="Still need an answer?"
-        description="Send a direct question and we will route it to the right part of the team."
-        primaryLabel="Contact us"
-        primaryHref="/contact"
-        secondaryLabel="Apply as an Artist"
-        secondaryHref="/apply"
-      />
     </>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ButtonLink";
-import { Callout } from "@/components/Callout";
 import { EditorialVisual } from "@/components/EditorialVisual";
 import { Reveal } from "@/components/Reveal";
 import { getPathway, getPathways } from "@/lib/content";
@@ -85,22 +84,6 @@ export default async function PathwayPage({
           ))}
         </div>
       </section>
-      <Callout
-        title={
-          pathway.status === "coming-soon"
-            ? "Put yourself on our radar."
-            : "Take the next step."
-        }
-        description={
-          pathway.status === "coming-soon"
-            ? "Register your interest now and we can contact suitable artists when this stage opens."
-            : "Tell us about your music, your goals and what would help you move forward."
-        }
-        primaryLabel={pathway.ctaLabel}
-        primaryHref={pathway.ctaHref}
-        secondaryLabel="Ask a question"
-        secondaryHref="/contact"
-      />
     </>
   );
 }

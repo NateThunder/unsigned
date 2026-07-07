@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ButtonLink";
-import { Callout } from "@/components/Callout";
 import { PageHero } from "@/components/PageHero";
 import { PathwayCard } from "@/components/PathwayCard";
 import { Reveal } from "@/components/Reveal";
@@ -59,14 +58,6 @@ export default function ArtistsPage() {
           ))}
         </div>
       </section>
-      <Callout
-        title="Not sure which pathway fits?"
-        description="Apply once and tell us where you are now. We will use that context when suitable opportunities open."
-        primaryLabel="Apply as an Artist"
-        primaryHref="/apply"
-        secondaryLabel="Read the FAQ"
-        secondaryHref="/faq"
-      />
     </>
   );
 }

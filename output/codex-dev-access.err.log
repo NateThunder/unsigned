@@ -1,0 +1,8 @@
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3000
+- PID:          40416
+- Dir:          E:\Websites\unsigned pathway
+- Log:          .next\dev\logs\next-development.log
+
+Run taskkill /PID 40416 /F to stop it.

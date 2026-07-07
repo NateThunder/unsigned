@@ -32,8 +32,8 @@
   padding: 0.35rem clamp(1rem, 4vw, 4.4rem);
   border-bottom: 1px solid rgba(117, 83, 28, 0.18);
   background:
-    url("/backgrounds/paper_texture_clean.png"),
-    linear-gradient(rgba(247, 241, 229, 0.88), rgba(247, 241, 229, 0.88));
+  url("/backgrounds/paper_texture_clean.png"),
+  #14141432;
   background-blend-mode: multiply, normal;
   background-position: center top;
   background-repeat: repeat;
@@ -358,9 +358,25 @@
 }
 
 .access {
+  border: 0;
   background:
-    radial-gradient(circle at 72% 22%, rgba(255, 205, 107, 0.62), transparent 17%),
-    linear-gradient(135deg, #0b2860 0 42%, #0754e6 43% 68%, #081733 69%);
+    url("/images/image 2.png"),
+    transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  box-shadow: none;
+}
+
+.access::before,
+.access::after,
+.access .stageGlow,
+.access .paintBlock,
+.access .artistFigure,
+.access .supportingFigures,
+.access .visualLine,
+.access .visualCaption {
+  display: none;
 }
 
 .stageGlow {
@@ -503,9 +519,9 @@
   flex-direction: column;
   padding:
     clamp(2.55rem, 2.9vw, 3.35rem)
-    clamp(2.15rem, 2.7vw, 3.05rem)
-    clamp(4.2rem, 4.6vw, 5.2rem)
-    clamp(2.15rem, 2.7vw, 3.05rem);
+    clamp(3.75rem, 4vw, 4.85rem)
+    clamp(5rem, 5.4vw, 6rem)
+    clamp(4.9rem, 5.4vw, 6.4rem);
   border: 0;
   background: url("/backgrounds/info card 1.png");
   background-position: center;
@@ -537,7 +553,7 @@
 .status {
   position: absolute;
   top: clamp(2.55rem, 2.9vw, 3.35rem);
-  right: clamp(2.15rem, 2.7vw, 3.05rem);
+  right: clamp(3.75rem, 4vw, 4.85rem);
   max-width: 8.5ch;
   font-size: 0.65rem;
   font-weight: 800;
@@ -563,10 +579,10 @@
 .pathwayCardCopy {
   display: flex;
   min-width: 0;
-  max-width: 31ch;
+  max-width: 28ch;
   flex: 1;
   flex-direction: column;
-  margin-left: clamp(0.35rem, 0.9vw, 0.95rem);
+  margin-left: 0;
 }
 
 .pathwayCard h3 {
@@ -1005,7 +1021,6 @@
 .editorialColumns h2,
 .impactCopy h2,
 .splitFeature h2,
-.registration h2,
 .eligibility h2,
 .processSection h2,
 .formIntro h2,
@@ -1030,10 +1045,245 @@
   color: var(--ink-soft);
 }
 
+.pathwaysSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4.5rem, 8vw, 8rem) clamp(1rem, 5vw, 5rem);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.pathwaysHeader {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  max-width: none;
+  grid-template-columns: minmax(0, 760px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin: 0 0 clamp(1.7rem, 4vw, 3.2rem);
+  padding-top: clamp(2.4rem, 5vw, 4.4rem);
+  padding-bottom: clamp(1.2rem, 2.2vw, 1.8rem);
+  border-bottom: 1px solid rgba(184, 145, 79, 0.42);
+  text-align: left;
+}
+
+.pathwaysHeaderCopy {
+  position: relative;
+  z-index: 2;
+}
+
+.pathwaysHeader .eyebrow {
+  display: inline-flex;
+  width: max-content;
+  margin-bottom: 1rem;
+  padding: 0.38rem 0.55rem;
+  color: var(--blue);
+  border: 1px solid rgba(184, 145, 79, 0.56);
+  background: rgba(255, 253, 248, 0.74);
+  box-shadow: 7px 7px 0 rgba(6, 75, 216, 0.18);
+}
+
+.pathwaysHeader h2 {
+  max-width: 13ch;
+  margin-bottom: 0;
+  color: var(--ink);
+  font-size: clamp(3.7rem, 7.6vw, 8.6rem);
+  letter-spacing: 0;
+  line-height: 0.78;
+}
+
+.pathwaysHeader h2 em {
+  display: inline-block;
+  margin-top: 0.12em;
+  padding: 0.02em 0.1em 0.07em;
+  color: var(--blue);
+  background:
+    linear-gradient(0deg, rgba(6, 75, 216, 0.11), rgba(6, 75, 216, 0.11)),
+    rgba(255, 253, 248, 0.68);
+  border-bottom: 4px solid rgba(184, 145, 79, 0.5);
+  font-size: 0.56em;
+  line-height: 0.82;
+  transform: rotate(-1deg);
+  white-space: nowrap;
+  word-spacing: 0.08em;
+}
+
+.pathwaysHeaderCopy > p {
+  max-width: 34ch;
+  margin: 0;
+  padding: 1rem 0 1rem clamp(1rem, 2vw, 1.5rem);
+  border-left: 4px solid rgba(184, 145, 79, 0.72);
+  color: var(--ink-soft);
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.45;
+}
+
 .pathwaysGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.pathwaysSection .pathwaysGrid {
+  position: relative;
+  z-index: 1;
+  gap: clamp(0.85rem, 1.35vw, 1.35rem);
+  padding: clamp(0.9rem, 1.8vw, 1.4rem);
+  border: 1px solid rgba(184, 145, 79, 0.45);
+  background: rgba(255, 253, 248, 0.4);
+  box-shadow: 12px 12px 0 rgba(6, 75, 216, 0.16);
+}
+
+.pathwaysSection .pathwaysGrid > div {
+  min-width: 0;
+}
+
+.pathwaysSection .pathwayCard {
+  min-height: 500px;
+  height: 100%;
+  aspect-ratio: auto;
+  padding: clamp(1.5rem, 2.3vw, 2.2rem);
+  border: 1px solid rgba(184, 145, 79, 0.42);
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.86), rgba(251, 247, 238, 0.68)),
+    radial-gradient(circle at 14% 19%, rgba(184, 145, 79, 0.11) 0 1px, transparent 1px 6px);
+  background-position: center;
+  background-size: auto, 14px 14px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 253, 248, 0.56),
+    8px 8px 0 rgba(7, 25, 54, 0.08);
+  transition:
+    background 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.pathwaysSection .pathwaysGrid > div:nth-child(4n) .pathwayCard {
+  border-right: 1px solid rgba(184, 145, 79, 0.42);
+}
+
+.pathwaysSection .pathwayCard::before {
+  position: absolute;
+  top: 0.72rem;
+  right: 0.72rem;
+  left: 0.72rem;
+  height: 42%;
+  content: "";
+  background:
+    linear-gradient(100deg, rgba(6, 75, 216, 0.16), transparent 46%),
+    repeating-linear-gradient(-10deg, transparent 0 23px, rgba(7, 25, 54, 0.055) 23px 24px);
+  opacity: 0.86;
+  transform: rotate(-1.3deg);
+}
+
+.pathwaysSection .pathwayCard:hover {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(251, 247, 238, 0.78)),
+    radial-gradient(circle at 14% 19%, rgba(184, 145, 79, 0.13) 0 1px, transparent 1px 6px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 253, 248, 0.72),
+    5px 5px 0 rgba(6, 75, 216, 0.22),
+    14px 14px 32px rgba(34, 24, 8, 0.12);
+  transform: translateY(-7px) rotate(-0.3deg);
+}
+
+.pathwaysSection .pathwayNumber {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  margin-bottom: clamp(2.5rem, 6vw, 5.7rem);
+  color: var(--white);
+  border: 1px solid rgba(255, 253, 248, 0.86);
+  background: var(--blue);
+  box-shadow:
+    5px 5px 0 rgba(184, 145, 79, 0.46),
+    10px 10px 0 rgba(7, 25, 54, 0.08);
+  font-size: 1rem;
+}
+
+.pathwaysSection .status {
+  z-index: 1;
+  top: 1.15rem;
+  right: 1.15rem;
+  display: inline-flex;
+  max-width: none;
+  align-items: center;
+  padding: 0.42rem 0.55rem;
+  color: var(--ink-soft);
+  border: 1px solid rgba(184, 145, 79, 0.38);
+  background: rgba(255, 253, 248, 0.82);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.pathwaysSection .status::before {
+  width: 8px;
+  height: 8px;
+  margin-right: 0.45rem;
+  background: #20c267;
+}
+
+.pathwaysSection .status[data-status="coming-soon"]::before {
+  background: #f1b944;
+}
+
+.pathwaysSection .pathwayCardCopy {
+  position: relative;
+  z-index: 1;
+  max-width: none;
+}
+
+.pathwaysSection .pathwayCard h3 {
+  max-width: 13ch;
+  color: var(--ink);
+  font-size: clamp(1.85rem, 2.35vw, 2.75rem);
+  letter-spacing: 0;
+  line-height: 0.86;
+}
+
+.pathwaysSection .pathwayStage {
+  width: max-content;
+  max-width: 100%;
+  margin: 0.85rem 0 1.2rem;
+  padding: 0.3rem 0.45rem;
+  color: var(--white);
+  background: var(--blue);
+  font-size: 0.68rem;
+  line-height: 1.1;
+}
+
+.pathwaysSection .pathwayCard p {
+  color: var(--ink-soft);
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  line-height: 1.5;
+}
+
+.pathwaysSection .pathwayCard a {
+  width: max-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 0;
+  color: var(--blue);
+  border-top: 1px solid rgba(184, 145, 79, 0.44);
+  font-size: 0.7rem;
+  letter-spacing: 0.11em;
+}
+
+.pathwaysSection .pathwayCard a svg {
+  color: currentColor;
+  transition: transform 180ms ease;
+}
+
+.pathwaysSection .pathwayCard a:hover svg {
+  transform: translateX(5px);
 }
 
 .impactSection {
@@ -1130,6 +1380,366 @@
   line-height: 1.2;
 }
 
+.aboutIntro {
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 5vw, 5rem);
+}
+
+.aboutIntroPoster {
+  position: relative;
+  isolation: isolate;
+  max-width: 1180px;
+  margin-inline: auto;
+  overflow: hidden;
+  padding: clamp(2.1rem, 5vw, 4.3rem) clamp(1.4rem, 6vw, 4.4rem);
+  border: 1px solid rgba(184, 145, 79, 0.34);
+  background:
+    radial-gradient(circle at 2% 4%, rgba(7, 25, 54, 0.18) 0 2px, transparent 3px 9px),
+    radial-gradient(circle at 98% 88%, rgba(7, 25, 54, 0.12) 0 2px, transparent 3px 10px),
+    url("/backgrounds/paper_texture_clean.png"),
+    linear-gradient(rgba(255, 253, 248, 0.82), rgba(255, 253, 248, 0.82));
+  background-blend-mode: normal, normal, multiply, normal;
+  background-position: left top, right bottom, center top, center;
+  background-repeat: repeat, repeat, repeat, no-repeat;
+  background-size: 16px 16px, 18px 18px, auto, auto;
+  box-shadow: 12px 12px 0 rgba(6, 75, 216, 0.12);
+}
+
+.aboutIntroPoster::before,
+.aboutIntroPoster::after {
+  position: absolute;
+  z-index: -1;
+  width: 170px;
+  height: 170px;
+  content: "";
+  background: rgba(7, 25, 54, 0.11);
+  filter: blur(8px);
+}
+
+.aboutIntroPoster::before {
+  top: -95px;
+  left: -92px;
+  transform: rotate(20deg);
+}
+
+.aboutIntroPoster::after {
+  right: -105px;
+  bottom: -96px;
+  transform: rotate(-14deg);
+}
+
+.aboutIntroKicker {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--blue);
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.aboutIntroPoster h1 {
+  max-width: 13ch;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: clamp(3.4rem, 9.4vw, 7.45rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.aboutIntroRule {
+  display: block;
+  width: min(220px, 42vw);
+  height: 8px;
+  margin: clamp(1rem, 2vw, 1.35rem) 0 clamp(1.55rem, 3vw, 2.5rem);
+  background: var(--blue);
+  box-shadow: 0 4px 0 rgba(6, 75, 216, 0.16);
+}
+
+.aboutIntroCopy {
+  display: grid;
+  max-width: 930px;
+  gap: clamp(1.4rem, 3vw, 2.35rem);
+}
+
+.aboutIntroCopy p {
+  max-width: 57ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.12rem, 2.1vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.42;
+}
+
+.aboutPillars {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(1260px, calc(100% - clamp(2rem, 10vw, 10rem)));
+  margin: 0 auto clamp(4rem, 8vw, 7rem);
+  overflow: hidden;
+  color: var(--white);
+  background:
+    linear-gradient(rgba(4, 12, 28, 0.76), rgba(4, 12, 28, 0.78)),
+    url("/backgrounds/blue strip.png"),
+    var(--ink);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-shadow: 12px 12px 0 rgba(6, 75, 216, 0.16);
+}
+
+.aboutPillars > div {
+  min-width: 0;
+}
+
+.aboutPillar {
+  display: grid;
+  min-height: 220px;
+  align-content: start;
+  justify-items: center;
+  padding: clamp(1.35rem, 2.4vw, 2rem) clamp(1rem, 2vw, 1.6rem);
+  text-align: center;
+}
+
+.aboutPillars > div:not(:last-child) .aboutPillar {
+  border-right: 1px solid rgba(130, 169, 255, 0.55);
+}
+
+.aboutPillar h2 {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: clamp(1.8rem, 3.1vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.aboutPillar span {
+  display: block;
+  width: min(118px, 54%);
+  height: 6px;
+  margin: 0.85rem 0 1.3rem;
+  background: var(--blue-bright);
+  box-shadow: 0 3px 0 rgba(7, 94, 255, 0.26);
+  transform: skewX(-12deg);
+}
+
+.aboutPillar p {
+  max-width: 22ch;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.aboutWhoWeAre {
+  position: relative;
+  isolation: isolate;
+  margin: 0 clamp(1rem, 5vw, 5rem) clamp(5rem, 9vw, 8rem);
+  padding: clamp(2rem, 5vw, 4.8rem);
+  overflow: hidden;
+  border: 1px solid rgba(184, 145, 79, 0.34);
+  background:
+    url("/backgrounds/paper_texture_clean.png"),
+    #eeeeee;
+  background-blend-mode: multiply, normal;
+  box-shadow: 12px 12px 0 rgba(6, 75, 216, 0.12);
+}
+
+.aboutWhoWeAre::before {
+  position: absolute;
+  top: clamp(5rem, 10vw, 9rem);
+  right: clamp(1.2rem, 5vw, 4.5rem);
+  z-index: -1;
+  width: min(360px, 36vw);
+  aspect-ratio: 1;
+  border: 1px solid rgba(6, 75, 216, 0.18);
+  content: "";
+  background:
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(6, 75, 216, 0.08) 19px 20px),
+    rgba(7, 25, 54, 0.03);
+  transform: rotate(-5deg);
+}
+
+.aboutWhoHeader {
+  display: grid;
+  grid-template-columns: minmax(32px, 1fr) auto minmax(32px, 1fr);
+  align-items: center;
+  gap: clamp(0.9rem, 2.5vw, 1.8rem);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.aboutWhoHeader span {
+  height: 2px;
+  background: var(--blue-bright);
+  box-shadow: 0 3px 0 rgba(6, 75, 216, 0.12);
+}
+
+.aboutWhoHeader h2 {
+  margin: 0;
+  color: var(--blue);
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.9;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.aboutWhoGrid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.aboutWhoCopy {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.45rem);
+}
+
+.aboutWhoCopy > p {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  line-height: 1.65;
+}
+
+.aboutMission {
+  margin-top: clamp(0.6rem, 2vw, 1.2rem);
+  padding-top: clamp(1.1rem, 2.4vw, 1.7rem);
+  border-top: 1px solid rgba(184, 145, 79, 0.48);
+}
+
+.aboutMission span,
+.aboutProgrammesIntro span {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.aboutMission p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.aboutProgrammes {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.35rem);
+}
+
+.aboutProgrammesIntro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(184, 145, 79, 0.48);
+}
+
+.aboutProgrammesIntro p {
+  margin: 0 0 0.25rem;
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.aboutProgrammeCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.35rem);
+}
+
+.aboutProgrammeCard {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.6rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 2.4vw, 1.8rem);
+  color: var(--white);
+  background:
+    linear-gradient(145deg, rgba(6, 75, 216, 0.3), transparent 46%),
+    var(--ink);
+  box-shadow: 7px 7px 0 rgba(6, 75, 216, 0.2);
+}
+
+.aboutProgrammeCard > div > span {
+  display: inline-grid;
+  min-width: 54px;
+  height: 38px;
+  place-items: center;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 253, 248, 0.34);
+  color: #9bb8ff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.aboutProgrammeCard h3 {
+  max-width: 12ch;
+  margin-bottom: 0.6rem;
+  color: var(--white);
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: clamp(1.7rem, 2.6vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.aboutProgrammeCard p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.aboutProgrammeCard ul {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aboutProgrammeCard li {
+  position: relative;
+  padding-left: 1.55rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.aboutProgrammeCard li::before {
+  position: absolute;
+  top: 0.44rem;
+  left: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  content: "";
+  background: var(--blue-bright);
+  transform: rotate(45deg);
+}
+
 .darkSection {
   padding: clamp(4rem, 8vw, 8rem) clamp(1rem, 5vw, 5rem);
   color: var(--white);
@@ -1146,24 +1756,6 @@
   color: rgba(255, 255, 255, 0.7);
 }
 
-.principlesGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.principlesGrid article {
-  min-height: 310px;
-  padding: 1.5rem;
-  border-right: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.principlesGrid > div:last-child article {
-  border-right: 0;
-}
-
-.principlesGrid span,
 .partnerGrid span,
 .processGrid span,
 .outcomesGrid span {
@@ -1173,7 +1765,6 @@
   letter-spacing: 0.1em;
 }
 
-.principlesGrid h3,
 .partnerGrid h3,
 .processGrid h3 {
   margin: 4rem 0 0.7rem;
@@ -1183,12 +1774,6 @@
   line-height: 1;
 }
 
-.principlesGrid p {
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 0.9rem;
-}
-
-.registration,
 .eligibility,
 .applicationIntro {
   display: grid;
@@ -1196,12 +1781,6 @@
   gap: clamp(2rem, 8vw, 9rem);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-}
-
-.registration p {
-  max-width: 60ch;
-  color: var(--ink-soft);
-  font-size: 1.1rem;
 }
 
 .checkList,
@@ -1596,14 +2175,34 @@
   }
 
   .pathwaysGrid,
-  .principlesGrid {
+  .aboutPillars {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .aboutPillars > div:nth-child(2n) .aboutPillar {
+    border-right: 0;
+  }
+
+  .aboutPillars > div:nth-child(-n + 2) .aboutPillar {
+    border-bottom: 1px solid rgba(130, 169, 255, 0.55);
   }
 }
 
 @media (max-width: 1280px) {
   .pathwaysGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pathwaysSection .pathwaysGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pathwaysSection .pathwaysGrid > div:nth-child(2n) .pathwayCard {
+    border-right: 0;
+  }
+
+  .pathwaysSection .pathwaysGrid > div:nth-child(-n + 2) .pathwayCard {
+    border-bottom: 1px solid rgba(184, 145, 79, 0.42);
   }
 }
 
@@ -1690,10 +2289,10 @@
   .impactSection,
   .splitFeature,
   .editorialColumns,
-  .registration,
   .eligibility,
   .applicationIntro,
-  .formSection {
+  .formSection,
+  .aboutWhoGrid {
     min-height: auto;
     grid-template-columns: 1fr;
   }
@@ -1744,6 +2343,24 @@
   .newsletter > div {
     grid-column: 1 / -1;
   }
+
+  .pathwaysHeader {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .pathwaysHeader h2 {
+    max-width: 9ch;
+  }
+
+  .pathwaysHeaderCopy > p {
+    max-width: 48ch;
+    padding-left: 1rem;
+  }
+
+  .aboutWhoWeAre {
+    padding: clamp(1.5rem, 5vw, 3rem);
+  }
 }
 
 @media (max-width: 620px) {
@@ -1754,14 +2371,15 @@
   }
 
   .pathwaysGrid,
-  .principlesGrid,
+  .aboutPillars,
+  .aboutProgrammeCards,
   .partnerGrid,
   .outcomesGrid,
   .processGrid {
     grid-template-columns: 1fr;
   }
 
-  .principlesGrid article,
+  .aboutPillar,
   .outcomesGrid article,
   .processGrid article {
     min-height: auto;
@@ -1769,18 +2387,119 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.24);
   }
 
+  .aboutPillars {
+    width: calc(100% - 2rem);
+    margin-bottom: 4rem;
+    background-size: cover;
+  }
+
+  .aboutPillars > div:nth-child(-n + 2) .aboutPillar {
+    border-bottom-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .aboutPillars > div:last-child .aboutPillar {
+    border-bottom: 0;
+  }
+
+  .aboutWhoWeAre {
+    margin-right: 1rem;
+    margin-bottom: 4.5rem;
+    margin-left: 1rem;
+    box-shadow: 8px 8px 0 rgba(6, 75, 216, 0.12);
+  }
+
+  .aboutWhoHeader {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .aboutWhoHeader span {
+    width: 100%;
+  }
+
+  .aboutProgrammesIntro {
+    display: grid;
+    align-items: start;
+  }
+
+  .aboutProgrammesIntro p {
+    text-align: left;
+  }
+
+  .aboutProgrammeCard {
+    min-height: auto;
+  }
+
   .pathwaysGrid {
     background: transparent;
   }
 
+  .pathwaysSection {
+    padding: 4rem 1rem 4.8rem;
+  }
+
+  .pathwaysHeader {
+    padding-top: 3rem;
+  }
+
+  .pathwaysHeader h2 {
+    font-size: clamp(3.1rem, 17vw, 5.5rem);
+  }
+
+  .pathwaysHeader h2 em {
+    font-size: 0.52em;
+  }
+
+  .pathwaysSection .pathwaysGrid {
+    grid-template-columns: 1fr;
+    box-shadow: 8px 8px 0 rgba(6, 75, 216, 0.16);
+  }
+
+  .pathwaysSection .pathwaysGrid > div .pathwayCard {
+    border-right: 0;
+    border-bottom: 1px solid rgba(184, 145, 79, 0.42);
+  }
+
+  .pathwaysSection .pathwaysGrid > div:last-child .pathwayCard {
+    border-bottom: 0;
+  }
+
+  .pathwaysSection .pathwayCard {
+    min-height: 360px;
+    padding: 1.2rem;
+  }
+
+  .pathwaysSection .pathwayNumber {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 3.4rem;
+    box-shadow: 5px 5px 0 var(--white);
+  }
+
+  .pathwaysSection .status {
+    top: 1.1rem;
+    right: 1.1rem;
+    font-size: 0.58rem;
+  }
+
+  .pathwaysSection .pathwayCard h3 {
+    max-width: 12ch;
+    font-size: clamp(2.3rem, 13vw, 3.4rem);
+  }
+
   .pathwayCard {
     min-height: 430px;
-    padding: 2.5rem 2.2rem 4.2rem;
+    padding: 2.5rem 2.7rem 4.6rem 4.6rem;
   }
 
   .pathwayCardCopy {
     max-width: none;
-    margin-left: 0.25rem;
+    margin-left: 0;
+  }
+
+  .status {
+    right: 3.1rem;
   }
 
   .button {
