@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/ButtonLink";
-import { Callout } from "@/components/Callout";
-import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { getPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -10,80 +7,124 @@ import styles from "@/components/site.module.css";
 const page = getPage("about");
 export const metadata: Metadata = pageMetadata(page, "/about");
 
-const principles = [
-  ["Artist-led", "The model is shaped by real creative experience, not distant assumptions about what artists need."],
-  ["No gatekeeping", "The entry point is clear, the language is plain and access does not depend on knowing the right people."],
-  ["Progress with purpose", "Every stage should build confidence, evidence, relationships or a credible next opportunity."],
-  ["Community over competition", "Artists grow further when knowledge, stages and support move through the community."],
+const pillars = [
+  ["Music", "Providing platforms, experience and creative development."],
+  ["Youth", "Empowering young people to build confidence and leadership."],
+  ["Opportunity", "Opening doors through mentorship, networks and real experiences."],
+  ["Community", "Building a safe, inclusive community where everyone can belong."],
+];
+
+const programmes = [
+  {
+    title: "Unsigned Pathway",
+    age: "16+",
+    summary: "A development platform for emerging artists.",
+    points: [
+      "Live performance opportunities",
+      "Structured artist development",
+      "Mentorship and guidance",
+      "Access to showcases and platforms",
+    ],
+  },
+  {
+    title: "Unsigned Pathway: ACCESS",
+    age: "12-15",
+    summary:
+      "An artist-led early intervention programme supporting young people.",
+    points: [
+      "Music and creative expression",
+      "Sport and physical development",
+      "Mentorship and guidance",
+    ],
+  },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow={page.eyebrow}
-        title={page.title}
-        description={page.description}
-        visual="community"
-        actions={<ButtonLink href="/artists">See the pathway</ButtonLink>}
-      />
-      <section className={`${styles.section} ${styles.editorialColumns}`}>
-        <Reveal>
-          <span className={styles.eyebrow}>Our purpose</span>
-          <h2>Make the route visible.</h2>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p className={styles.lead}>
-            Unsigned Pathway exists because ability alone does not create
-            access. Emerging artists also need somewhere to begin, trusted
-            feedback, real stages, time to develop and people willing to open
-            the next door.
-          </p>
-          <p>
-            We connect those pieces through a pathway that begins with
-            open-entry live sessions and can progress into structured
-            development, wider platforms and artist-led mentoring.
-          </p>
+      <section className={styles.aboutIntro}>
+        <Reveal className={styles.aboutIntroPoster}>
+          <span className={styles.aboutIntroKicker}>What is</span>
+          <h1>Unsigned Pathway?</h1>
+          <span className={styles.aboutIntroRule} aria-hidden="true" />
+          <div className={styles.aboutIntroCopy}>
+            <p>
+              Unsigned Pathway C.I.C. is a community-led organisation
+              supporting emerging artists and young people through music,
+              mentorship, and creative opportunities.
+            </p>
+            <p>
+              We create real pathways into the creative industry by removing
+              barriers, building confidence, and providing access to spaces
+              where talent can grow.
+            </p>
+          </div>
         </Reveal>
       </section>
-      <section className={styles.darkSection}>
-        <Reveal className={styles.sectionHeader}>
-          <span className={styles.eyebrow}>How we work</span>
-          <h2>Clear principles. Practical action.</h2>
+      <section className={styles.aboutPillars} aria-label="Unsigned Pathway focus areas">
+        {pillars.map(([title, body], index) => (
+          <Reveal key={title} delay={index * 0.05}>
+            <article className={styles.aboutPillar}>
+              <h2>{title}</h2>
+              <span aria-hidden="true" />
+              <p>{body}</p>
+            </article>
+          </Reveal>
+        ))}
+      </section>
+      <section className={styles.aboutWhoWeAre} aria-labelledby="who-we-are">
+        <Reveal className={styles.aboutWhoHeader}>
+          <span aria-hidden="true" />
+          <h2 id="who-we-are">Who we are</h2>
+          <span aria-hidden="true" />
         </Reveal>
-        <div className={styles.principlesGrid}>
-          {principles.map(([title, body], index) => (
-            <Reveal key={title} delay={index * 0.06}>
-              <article>
-                <span>0{index + 1}</span>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
+        <div className={styles.aboutWhoGrid}>
+          <Reveal className={styles.aboutWhoCopy}>
+            <p>
+              Unsigned Pathway supports emerging artists and young people
+              through music, mentorship and real-world opportunities.
+            </p>
+            <p>
+              We exist to break down barriers within the creative industries,
+              creating access to opportunities for those often overlooked.
+            </p>
+            <div className={styles.aboutMission}>
+              <span>Our Mission</span>
+              <p>
+                To create clear, accessible pathways for young people and
+                emerging artists through music, personal development,
+                mentorship, education, and the creative industries.
+              </p>
+            </div>
+          </Reveal>
+          <div className={styles.aboutProgrammes}>
+            <Reveal>
+              <div className={styles.aboutProgrammesIntro}>
+                <span>Our Programmes</span>
+                <p>Delivered across two core areas.</p>
+              </div>
             </Reveal>
-          ))}
+            <div className={styles.aboutProgrammeCards}>
+              {programmes.map((programme, index) => (
+                <Reveal key={programme.title} delay={index * 0.06}>
+                  <article className={styles.aboutProgrammeCard}>
+                    <div>
+                      <span>{programme.age}</span>
+                      <h3>{programme.title}</h3>
+                      <p>{programme.summary}</p>
+                    </div>
+                    <ul>
+                      {programme.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
-      <section className={`${styles.section} ${styles.registration}`}>
-        <Reveal>
-          <span className={styles.eyebrow}>Accountability</span>
-          <h2>A registered Community Interest Company.</h2>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p>
-            Unsigned Pathway C.I.C. is designed to create community benefit
-            through artist development, youth creativity and credible
-            opportunity.
-          </p>
-        </Reveal>
-      </section>
-      <Callout
-        title="Find the stage that fits where you are now."
-        description="You do not need to arrive finished. You need a real place to begin."
-        primaryLabel="Explore artist pathways"
-        primaryHref="/artists"
-        secondaryLabel="Contact us"
-        secondaryHref="/contact"
-      />
     </>
   );
 }

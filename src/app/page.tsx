@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ButtonLink";
-import { Callout } from "@/components/Callout";
 import { EditorialVisual } from "@/components/EditorialVisual";
 import { PathwayCard } from "@/components/PathwayCard";
 import { Reveal } from "@/components/Reveal";
@@ -38,26 +37,28 @@ export default function Home() {
         <Reveal className={styles.homeVisual} delay={0.15}>
           <Image
             className={styles.homeHeroArtwork}
-            src="/images/artist dolective2.png"
+            src="/images/artist-collective-hero.png"
             alt="Five emerging artists in a gritty blue and black painted collage"
-            width={1448}
-            height={1086}
+            width={1336}
+            height={1045}
             priority
             sizes="(max-width: 860px) 112vw, 58vw"
           />
         </Reveal>
       </section>
 
-      <section className={styles.section}>
-        <Reveal className={styles.sectionHeader}>
-          <span className={styles.eyebrow}>Our pathways</span>
-          <h2>
-            Four pathways. <em>One ecosystem.</em>
-          </h2>
-          <p>
-            Enter where you are. Progress when you are ready. Every stage is
-            artist-led and free to access.
-          </p>
+      <section className={`${styles.section} ${styles.pathwaysSection}`}>
+        <Reveal className={`${styles.sectionHeader} ${styles.pathwaysHeader}`}>
+          <div className={styles.pathwaysHeaderCopy}>
+            <span className={styles.eyebrow}>Our pathways</span>
+            <h2>
+              Four pathways. <em>One ecosystem.</em>
+            </h2>
+            <p>
+              Enter where you are. Progress when you are ready. Every stage is
+              artist-led and free to access.
+            </p>
+          </div>
         </Reveal>
         <div className={styles.pathwaysGrid}>
           {pathways.map((pathway, index) => (
@@ -70,13 +71,9 @@ export default function Home() {
 
       <section className={`${styles.section} ${styles.impactSection}`}>
         <Reveal className={styles.impactVisual}>
-          <Image
-            className={styles.impactImage}
-            src="/images/image 2.png"
-            alt="A live showcase crowd under cobalt stage lights"
-            width={1448}
-            height={1086}
-            sizes="(max-width: 860px) 100vw, 38vw"
+          <EditorialVisual
+            variant="crowd"
+            label="A live showcase crowd under cobalt stage lights"
           />
         </Reveal>
         <Reveal className={styles.impactCopy}>
@@ -107,34 +104,6 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className={`${styles.section} ${styles.splitFeature}`}>
-        <Reveal>
-          <span className={styles.eyebrow}>Young people</span>
-          <h2>ACCESS creates the room before asking young people to perform.</h2>
-          <p>
-            A structured workshop series for ages 11–18, delivered with schools
-            and organisations and ending in a meaningful showcase.
-          </p>
-          <ButtonLink href="/access-programme" variant="secondary">
-            Explore ACCESS
-          </ButtonLink>
-        </Reveal>
-        <Reveal className={styles.featurePanel} delay={0.1}>
-          <EditorialVisual
-            variant="access"
-            label="Young people collaborating in an artist-led creative workshop"
-          />
-        </Reveal>
-      </section>
-
-      <Callout
-        title="Ready to make your next move?"
-        description="Apply as an artist or help us create the next opportunity."
-        primaryLabel="Apply as an Artist"
-        primaryHref="/apply"
-        secondaryLabel="Partner with us"
-        secondaryHref="/partnership"
-      />
     </>
   );
 }
