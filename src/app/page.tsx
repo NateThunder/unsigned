@@ -38,10 +38,10 @@ export default function Home() {
         <Reveal className={styles.homeVisual} delay={0.15}>
           <Image
             className={styles.homeHeroArtwork}
-            src="/images/artist-collective-hero.png"
+            src="/images/artist dolective2.png"
             alt="Five emerging artists in a gritty blue and black painted collage"
-            width={1336}
-            height={1045}
+            width={1448}
+            height={1086}
             priority
             sizes="(max-width: 860px) 112vw, 58vw"
           />
@@ -70,9 +70,13 @@ export default function Home() {
 
       <section className={`${styles.section} ${styles.impactSection}`}>
         <Reveal className={styles.impactVisual}>
-          <EditorialVisual
-            variant="crowd"
-            label="A live showcase crowd under cobalt stage lights"
+          <Image
+            className={styles.impactImage}
+            src="/images/image 2.png"
+            alt="A live showcase crowd under cobalt stage lights"
+            width={1448}
+            height={1086}
+            sizes="(max-width: 860px) 100vw, 38vw"
           />
         </Reveal>
         <Reveal className={styles.impactCopy}>

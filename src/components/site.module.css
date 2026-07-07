@@ -31,7 +31,13 @@
   min-height: 86px;
   padding: 0.35rem clamp(1rem, 4vw, 4.4rem);
   border-bottom: 1px solid rgba(117, 83, 28, 0.18);
-  background: rgba(247, 241, 229, 0.9);
+  background:
+    url("/backgrounds/paper_texture_clean.png"),
+    linear-gradient(rgba(247, 241, 229, 0.88), rgba(247, 241, 229, 0.88));
+  background-blend-mode: multiply, normal;
+  background-position: center top;
+  background-repeat: repeat;
+  background-size: auto;
   backdrop-filter: blur(16px);
 }
 
@@ -155,6 +161,8 @@
 }
 
 .button {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   min-height: 48px;
   align-items: center;
@@ -172,6 +180,22 @@
     background 180ms ease,
     transform 180ms ease,
     box-shadow 180ms ease;
+}
+
+.buttonFrame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.button span,
+.button svg {
+  position: relative;
+  z-index: 1;
 }
 
 .button svg {
@@ -205,15 +229,22 @@
 }
 
 .light {
+  aspect-ratio: 1774 / 887;
+  min-width: 226px;
+  min-height: 58px;
   color: var(--ink);
-  border-color: var(--white);
-  background: var(--white);
+  border-color: transparent;
+  background: transparent;
+}
+
+.light .buttonFrame {
+  display: block;
 }
 
 .light:hover {
-  color: var(--white);
-  border-color: var(--blue-bright);
-  background: var(--blue-bright);
+  color: var(--blue);
+  border-color: transparent;
+  background: transparent;
 }
 
 .heroActions {
@@ -467,30 +498,35 @@
 .pathwayCard {
   position: relative;
   display: flex;
-  min-height: 400px;
+  aspect-ratio: 1122 / 1402;
+  min-height: 460px;
   flex-direction: column;
-  padding: 1.5rem;
-  border-top: 1px solid var(--gold);
-  border-bottom: 1px solid var(--gold);
-  background: rgba(255, 253, 248, 0.28);
+  padding:
+    clamp(2.55rem, 2.9vw, 3.35rem)
+    clamp(2.15rem, 2.7vw, 3.05rem)
+    clamp(4.2rem, 4.6vw, 5.2rem)
+    clamp(2.15rem, 2.7vw, 3.05rem);
+  border: 0;
+  background: url("/backgrounds/info card 1.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   transition:
     color 220ms ease,
-    background 220ms ease,
     transform 220ms ease;
 }
 
 .pathwayCard:hover {
-  color: var(--white);
-  background: var(--ink);
   transform: translateY(-7px);
 }
 
 .pathwayNumber {
   display: grid;
-  width: 58px;
-  height: 58px;
+  width: 48px;
+  height: 48px;
   place-items: center;
-  margin-bottom: 3.6rem;
+  flex: 0 0 auto;
+  margin-bottom: clamp(1.15rem, 1.8vw, 2rem);
   color: var(--white);
   border-radius: 0;
   background: var(--blue);
@@ -500,11 +536,13 @@
 
 .status {
   position: absolute;
-  top: 1.6rem;
-  right: 1.5rem;
+  top: clamp(2.55rem, 2.9vw, 3.35rem);
+  right: clamp(2.15rem, 2.7vw, 3.05rem);
+  max-width: 8.5ch;
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.08em;
+  line-height: 1.15;
   text-transform: uppercase;
 }
 
@@ -522,16 +560,27 @@
   background: var(--gold);
 }
 
+.pathwayCardCopy {
+  display: flex;
+  min-width: 0;
+  max-width: 31ch;
+  flex: 1;
+  flex-direction: column;
+  margin-left: clamp(0.35rem, 0.9vw, 0.95rem);
+}
+
 .pathwayCard h3 {
+  max-width: 100%;
   margin-bottom: 0.1rem;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 2rem;
+  font-size: clamp(1.45rem, 1.65vw, 1.85rem);
   font-weight: 400;
   line-height: 1;
 }
 
 .pathwayStage {
-  margin-bottom: 1.2rem;
+  max-width: 100%;
+  margin-bottom: 0.85rem;
   color: var(--blue);
   font-size: 0.7rem;
   font-weight: 800;
@@ -539,50 +588,59 @@
   text-transform: uppercase;
 }
 
-.pathwayCard:hover .pathwayStage {
-  color: #87a9ff;
-}
-
 .pathwayCard p {
+  max-width: 100%;
   color: var(--ink-soft);
-  line-height: 1.65;
-}
-
-.pathwayCard:hover p {
-  color: rgba(255, 255, 255, 0.76);
+  font-size: clamp(0.8rem, 0.82vw, 0.9rem);
+  line-height: 1.43;
+  overflow-wrap: anywhere;
 }
 
 .pathwayCard a {
   display: flex;
+  max-width: 100%;
   align-items: center;
   gap: 0.65rem;
   margin-top: auto;
+  padding-top: 1.2rem;
   color: var(--blue);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.06em;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
-.pathwayCard:hover a {
+.callout {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  aspect-ratio: 2094 / 353;
+  min-height: 196px;
+  margin: clamp(3rem, 7vw, 7rem) clamp(1rem, 5vw, 5rem);
+  padding:
+    clamp(1.5rem, 3vw, 2.4rem)
+    clamp(3rem, 7vw, 8rem)
+    clamp(1.5rem, 3vw, 2.4rem)
+    clamp(1.5rem, 3vw, 2.4rem);
   color: var(--white);
 }
 
-.callout {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: clamp(1.2rem, 3vw, 2.4rem);
-  margin: clamp(3rem, 7vw, 7rem) clamp(1rem, 5vw, 5rem);
-  padding: clamp(1.5rem, 3vw, 2.4rem);
-  color: var(--white);
-  background:
-    linear-gradient(110deg, rgba(7, 25, 54, 0.96), rgba(3, 54, 153, 0.92)),
-    var(--ink);
-  box-shadow: var(--shadow);
+.calloutFrame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
 
 .calloutMark {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: 70px;
   height: 70px;
@@ -594,6 +652,8 @@
 }
 
 .calloutCopy > span {
+  position: relative;
+  z-index: 1;
   color: #96b4ff;
   font-size: 0.7rem;
   font-weight: 800;
@@ -602,6 +662,8 @@
 }
 
 .callout h2 {
+  position: relative;
+  z-index: 1;
   margin: 0.15rem 0 0;
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(2rem, 3.2vw, 3.3rem);
@@ -610,23 +672,45 @@
 }
 
 .callout p {
+  position: relative;
+  z-index: 1;
   margin: 0.45rem 0 0;
   color: rgba(255, 255, 255, 0.72);
 }
 
+.callout .light {
+  aspect-ratio: 1565 / 537;
+  min-width: 212px;
+  min-height: 58px;
+}
+
 .callout .secondary {
+  aspect-ratio: 1565 / 537;
+  min-width: 212px;
+  min-height: 58px;
   color: var(--white);
-  border-color: rgba(255, 255, 255, 0.65);
+  border-color: transparent;
+  background: transparent;
+}
+
+.callout .secondary .buttonFrame {
+  display: block;
 }
 
 .callout .secondary:hover {
-  color: var(--ink);
-  background: var(--white);
+  color: #ffd27a;
+  border-color: transparent;
+  background: transparent;
 }
 
 .calloutActions {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
+  align-self: center;
+  align-items: center;
+  justify-self: end;
   gap: 0.8rem;
 }
 
@@ -949,10 +1033,7 @@
 .pathwaysGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  border-right: 1px solid var(--gold);
-  border-left: 1px solid var(--gold);
-  background: var(--gold);
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
 .impactSection {
@@ -964,6 +1045,11 @@
 
 .impactVisual .editorialVisual {
   min-height: 0;
+}
+
+.impactImage {
+  width: 100%;
+  height: auto;
 }
 
 .impactCopy > p {
@@ -1501,15 +1587,23 @@
 
   .callout {
     grid-template-columns: auto 1fr;
+    padding: clamp(1.5rem, 3vw, 2.4rem);
   }
 
   .calloutActions {
     grid-column: 2;
+    justify-self: start;
   }
 
   .pathwaysGrid,
   .principlesGrid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1280px) {
+  .pathwaysGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1555,7 +1649,13 @@
     padding: 1rem;
     overflow-y: auto;
     border-top: 1px solid var(--line);
-    background: var(--paper-light);
+    background:
+      url("/backgrounds/paper_texture_clean.png"),
+      linear-gradient(rgba(255, 253, 248, 0.9), rgba(255, 253, 248, 0.9));
+    background-blend-mode: multiply, normal;
+    background-position: center top;
+    background-repeat: repeat;
+    background-size: auto;
   }
 
   .navigationOpen {
@@ -1670,12 +1770,17 @@
   }
 
   .pathwaysGrid {
-    border: 0;
     background: transparent;
   }
 
   .pathwayCard {
-    border: 1px solid var(--gold);
+    min-height: 430px;
+    padding: 2.5rem 2.2rem 4.2rem;
+  }
+
+  .pathwayCardCopy {
+    max-width: none;
+    margin-left: 0.25rem;
   }
 
   .button {
@@ -1704,6 +1809,9 @@
 
   .callout {
     grid-template-columns: 1fr;
+    aspect-ratio: auto;
+    min-height: auto;
+    padding: 1.25rem;
   }
 
   .calloutMark {
@@ -1713,6 +1821,34 @@
 
   .calloutActions {
     grid-column: auto;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    justify-self: stretch;
+    align-self: stretch;
+  }
+
+  .callout .light,
+  .callout .secondary {
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    aspect-ratio: auto;
+    gap: 0.35rem;
+    justify-content: center;
+    padding: 0.65rem 0.5rem;
+    font-size: 0.58rem;
+    line-height: 1.1;
+    text-align: left;
+  }
+
+  .callout .button span {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .callout .button svg {
+    flex: 0 0 auto;
   }
 
   .form,

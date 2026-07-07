@@ -16,12 +16,14 @@ export function PathwayCard({
       <span className={styles.status} data-status={pathway.status}>
         {pathway.status === "coming-soon" ? "Coming soon" : pathway.status}
       </span>
-      <h3>{pathway.name}</h3>
-      <span className={styles.pathwayStage}>{pathway.stage}</span>
-      <p>{pathway.summary}</p>
-      <Link href={`/artists/${pathway.slug}`}>
-        Explore pathway <ArrowIcon />
-      </Link>
+      <div className={styles.pathwayCardCopy}>
+        <h3>{pathway.name}</h3>
+        <span className={styles.pathwayStage}>{pathway.stage}</span>
+        <p>{pathway.summary}</p>
+        <Link href={`/artists/${pathway.slug}`}>
+          Explore pathway <ArrowIcon />
+        </Link>
+      </div>
     </article>
   );
 }

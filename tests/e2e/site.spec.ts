@@ -42,6 +42,17 @@ test("primary navigation reaches the artist overview", async ({ page }, testInfo
   ).toBeVisible();
 });
 
+test("desktop dropdown closes when clicking outside", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile");
+  await page.goto("/");
+
+  await page.getByText("Artists", { exact: true }).click();
+  await expect(page.getByRole("link", { name: "Pathway overview" })).toBeVisible();
+
+  await page.getByRole("main").click({ position: { x: 20, y: 20 } });
+  await expect(page.getByRole("link", { name: "Pathway overview" })).toBeHidden();
+});
+
 test("mobile menu opens, navigates, and closes", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile");
   await page.goto("/");
