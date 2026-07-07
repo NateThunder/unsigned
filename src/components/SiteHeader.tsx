@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SiteSettings } from "@/lib/types";
 import styles from "./site.module.css";
 
@@ -16,8 +16,53 @@ const pathways = [
 
 export function SiteHeader({ settings }: { settings: SiteSettings }) {
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
+
+  const closeDropdowns = () => {
+    navRef.current
+      ?.querySelectorAll<HTMLDetailsElement>("details[open]")
+      .forEach((dropdown) => {
+        dropdown.open = false;
+      });
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    closeDropdowns();
+  };
+
+  useEffect(() => {
+    const closeDropdownsOnOutsideClick = (event: PointerEvent) => {
+      const target = event.target;
+
+      if (!(target instanceof Node)) {
+        return;
+      }
+
+      navRef.current
+        ?.querySelectorAll<HTMLDetailsElement>("details[open]")
+        .forEach((dropdown) => {
+          if (!dropdown.contains(target)) {
+            dropdown.open = false;
+          }
+        });
+    };
+
+    const closeDropdownsOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeDropdowns();
+      }
+    };
+
+    document.addEventListener("pointerdown", closeDropdownsOnOutsideClick);
+    document.addEventListener("keydown", closeDropdownsOnEscape);
+
+    return () => {
+      document.removeEventListener("pointerdown", closeDropdownsOnOutsideClick);
+      document.removeEventListener("keydown", closeDropdownsOnEscape);
+    };
+  }, []);
 
   return (
     <header className={styles.siteHeader}>
@@ -48,6 +93,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
         <span className={styles.srOnly}>Toggle navigation</span>
       </button>
       <nav
+        ref={navRef}
         id="site-navigation"
         aria-label="Primary navigation"
         className={`${styles.navigation} ${menuOpen ? styles.navigationOpen : ""}`}

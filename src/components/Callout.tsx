@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ButtonLink } from "./ButtonLink";
 import styles from "./site.module.css";
 
@@ -20,6 +21,13 @@ export function Callout({
 }) {
   return (
     <section className={styles.callout}>
+      <Image
+        className={styles.calloutFrame}
+        src="/backgrounds/blue strip.png"
+        alt=""
+        width={2094}
+        height={353}
+      />
       <div className={styles.calloutMark}>✦</div>
       <div className={styles.calloutCopy}>
         <span>{eyebrow}</span>
